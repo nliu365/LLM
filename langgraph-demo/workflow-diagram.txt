@@ -1,0 +1,127 @@
+===============================================================================
+                    ENTERPRISE WORKFLOW INTELLIGENCE PLATFORM
+                         Customer Inquiry Processing Flow
+===============================================================================
+
+                                ┌─────────────────┐
+                                │  USER INQUIRY   │
+                                └─────────┬───────┘
+                                          │
+                                          ▼
+                                ┌─────────────────┐
+                                │LARGE MODEL      │
+                                │CLASSIFICATION   │
+                                └─────────┬───────┘
+                                          │
+                    ┌─────────────────────┼─────────────────────┐
+                    │                     │                     │
+                    ▼                     ▼                     ▼
+            ┌───────────────┐    ┌───────────────┐    ┌───────────────┐
+            │   TECHNICAL   │    │     SALES     │    │     OTHER     │
+            │   CATEGORY    │    │   CATEGORY    │    │   CATEGORY    │
+            └───────┬───────┘    └───────┬───────┘    └───────┬───────┘
+                    │                     │                     │
+                    ▼                     ▼                     ▼
+            ┌───────────────┐    ┌───────────────┐    ┌───────────────┐
+            │   QUERY       │    │   PRICE       │    │   LARGE MODEL │
+            │   INTERNAL    │    │   INQUIRY?    │    │   DIRECT      │
+            │   KNOWLEDGE   │    │               │    │   REPLY       │
+            │   BASE        │    └───────┬───────┘    └───────┬───────┘
+            │   [RAG]       │            │                     │
+            └───────┬───────┘            │                     │
+                    │                    │                     │
+                    ▼                    ▼                     │
+            ┌───────────────┐    ┌───────────────┐             │
+            │   CREATE      │    │   GENERATE    │             │
+            │   SUPPORT     │    │   QUOTE       │             │
+            │   TICKET      │    │   [QUOTING    │             │
+            │   [TICKET     │    │    SYSTEM]    │             │
+            │    SYSTEM]    │    └───────┬───────┘             │
+            └───────┬───────┘            │                     │
+                    │                    ▼                     │
+                    │            ┌───────────────┐             │
+                    │            │   RECORD      │             │
+                    │            │   SALES LEAD  │             │
+                    │            │   [CRM        │             │
+                    │            │    SYSTEM]    │             │
+                    │            └───────┬───────┘             │
+                    │                    │                     │
+                    └────────────────────┼─────────────────────┘
+                                         │
+                                         ▼
+                                ┌─────────────────┐
+                                │  REPLY TO USER  │
+                                └─────────────────┘
+
+===============================================================================
+                              SYSTEM INTEGRATIONS
+===============================================================================
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   KNOWLEDGE     │    │   QUOTING       │    │   CRM SYSTEM    │
+│   BASE (RAG)    │    │   SYSTEM        │    │                 │
+│                 │    │                 │    │ • Lead Tracking │
+│ • Document      │    │ • Price         │    │ • Customer      │
+│   Retrieval     │    │   Generation    │    │   Management    │
+│ • Semantic      │    │ • Proposal      │    │ • Sales         │
+│   Search        │    │   Creation      │    │   Pipeline      │
+│ • Context       │    │ • Terms &       │    │ • Follow-up     │
+│   Matching      │    │   Conditions    │    │   Scheduling    │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+
+┌─────────────────┐    ┌─────────────────┐
+│   TICKET        │    │   AI MODEL      │
+│   SYSTEM        │    │   CLASSIFIER    │
+│                 │    │                 │
+│ • Issue         │    │ • Request       │
+│   Tracking      │    │   Categorization│
+│ • Priority      │    │ • Intent        │
+│   Assignment    │    │   Recognition   │
+│ • Escalation    │    │ • Route         │
+│   Management    │    │   Determination │
+│ • SLA Tracking  │    │ • Context       │
+│                 │    │   Understanding │
+└─────────────────┘    └─────────────────┘
+
+===============================================================================
+                              WORKFLOW STEPS
+===============================================================================
+
+1. USER INQUIRY
+   └── Customer submits question or request through any channel
+
+2. LARGE MODEL CLASSIFICATION
+   └── AI analyzes intent and categorizes request into:
+       • Technical Category (support issues, problems)
+       • Sales Category (inquiries, quotes, purchases)
+       • Other (general questions, feedback)
+
+3. TECHNICAL CATEGORY PROCESSING
+   └── Query Internal Knowledge Base (RAG)
+       └── Create Support Ticket (Ticket System)
+           └── Reply to User
+
+4. SALES CATEGORY PROCESSING
+   └── Determine if Price Inquiry
+       ├── YES: Generate Quote (Quoting System)
+       │   └── Record Sales Lead (CRM System)
+       │       └── Reply to User
+       └── NO: Record Sales Lead (CRM System)
+           └── Reply to User
+
+5. OTHER CATEGORY PROCESSING
+   └── Large Model Direct Reply
+       └── Reply to User
+
+===============================================================================
+                              KEY FEATURES
+===============================================================================
+
+• INTELLIGENT ROUTING: AI-powered request classification
+• KNOWLEDGE INTEGRATION: RAG-based document retrieval
+• SYSTEM INTEGRATION: Seamless connection to enterprise systems
+• AUTOMATED WORKFLOWS: Streamlined processing for each category
+• COMPREHENSIVE TRACKING: Full audit trail and monitoring
+• SCALABLE ARCHITECTURE: Enterprise-grade performance
+
+===============================================================================
